@@ -23,7 +23,7 @@ Run cycle notes:
 
 ### Specific Components
 
-- `AvOObject`s: a general object in the game. Just an abstract class.
+- `GameObject`s: a general object in the game. Just an abstract class.
   - has...
     - state
     - `play()` (which calls the ActionScript, and possible handles AI) and `paint()` (which basically just calls the Animation Script)
@@ -37,9 +37,9 @@ Run cycle notes:
 - `Asset`s: media assets.
   - Currently, only `ImageAsset`s like sprite art are considered. 
 - `Action`s: actions that an Actor is taking. Usually creates a Zone that applies an Effect. (e.g. the "Punching" Action creates a small Zone in front of the Actor, and that Zone applies the "Damage" effect to anyone unfortunate enough to be in the range of the fists.)
-- `Effect`s: things that are applied to AvOObjects, e.g. "on fire for 10s" or "frozen indefinitely" (Not to be confused for VFX.)
+- `Effect`s: things that are applied to GameObjects, e.g. "on fire for 10s" or "frozen indefinitely" (Not to be confused for VFX.)
   - has: intensity/power, duration, source. How an Actor reacts to an Effect is determined by their ReactionScript.
-- `VFX`s: visual effects, attached to AvOObjects (e.g. poison bubbles to indicate an Actor is poisoned) or to the screen itself (e.g. a cut-in for an All-Out-Attack ala Persona 4.) (Only matters to ActionModule?)
+- `VFX`s: visual effects, attached to GameObjects (e.g. poison bubbles to indicate an Actor is poisoned) or to the screen itself (e.g. a cut-in for an All-Out-Attack ala Persona 4.) (Only matters to ActionModule?)
 - `AnimationScript`s: controls how is being painted on screen. (Only matters to ActionModule)
 - `ActionScript`s: sets the rules for what an Actor is doing. (Only matters to ActionModule)
 - `ReactionScript`s: controls how an Actor reacts to Effects. (Only matters to ActionModule)
