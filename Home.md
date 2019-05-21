@@ -23,23 +23,26 @@ Run cycle notes:
 
 ### Specific Components
 
-- `GameObject`s: a general object in the game. Just an abstract class.
+- `StoryElement`s: a general object in the game. Just an abstract class.
   - has...
     - state
     - `play()` (which calls the ActionScript, and possible handles AI) and `paint()` (which basically just calls the Animation Script)
     - Animation Script(s), ActionScript(s), ReactionScript(s)
-    - physics data: solidity, x-y coordinates, size, shape. (Possibly velocity and mass)
+    - physics data: solidity, x-y coordinates, size, shape. (Possibly velocity and mass, and 'exiled/carried' status, e.g. if an Item is stored in an Actor's inventory.)
   - `Actor`s: a person, whether the player character or an NPC.
     - has HP, SP, a bunch of other stats, as well as `Action` and `Intent`
-  - `Prop`s: like an Actor, but without the brains.
-  - `Zone`s: temporary or permanent areas that apply an effect. e.g. a circular Zone of Fire, created by a torch, that sets anything in its borders ablaze.
-  - `Projectile`: Basically, a moving Zone.
+    - Also has sub-flavours:
+    - `Prop`s: inanimate environmental objects. Basically ignores the AI coding.
+    - `Item`s: inanimate objects that can be carried in the inventory.
+  - `Particle`s: things that apply Effects on anything that touches them. Comes in two flavours:
+    - `Zone`s: which are temporary or permanent areas. e.g. a patch of fire.
+    - `Projectile`s: lightning bolts, arrows, throwing knives, etc.
 - `Asset`s: media assets.
   - Currently, only `ImageAsset`s like sprite art are considered. 
 - `Action`s: actions that an Actor is taking. Usually creates a Zone that applies an Effect. (e.g. the "Punching" Action creates a small Zone in front of the Actor, and that Zone applies the "Damage" effect to anyone unfortunate enough to be in the range of the fists.)
-- `Effect`s: things that are applied to GameObjects, e.g. "on fire for 10s" or "frozen indefinitely" (Not to be confused for VFX.)
+- `Effect`s: things that are applied to Actors, e.g. "on fire for 10s" or "frozen indefinitely" (Not to be confused for VFX.)
   - has: intensity/power, duration, source. How an Actor reacts to an Effect is determined by their ReactionScript.
-- `VFX`s: visual effects, attached to GameObjects (e.g. poison bubbles to indicate an Actor is poisoned) or to the screen itself (e.g. a cut-in for an All-Out-Attack ala Persona 4.) (Only matters to ActionModule?)
+- `VFX`s: visual effects, attached to Actors (e.g. poison bubbles to indicate an Actor is poisoned) or to the screen itself (e.g. a cut-in for an All-Out-Attack ala Persona 4.) (Only matters to ActionModule?)
 - `AnimationScript`s: controls how is being painted on screen. (Only matters to ActionModule)
 - `ActionScript`s: sets the rules for what an Actor is doing. (Only matters to ActionModule)
 - `ReactionScript`s: controls how an Actor reacts to Effects. (Only matters to ActionModule)
